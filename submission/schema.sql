@@ -1,0 +1,6 @@
+-- SQLite 전용: 외래키 검사는 연결마다 켜야 한다.
+PRAGMA foreign_keys = ON;
+CREATE TABLE performer (id INTEGER PRIMARY KEY, name TEXT NOT NULL UNIQUE, genre TEXT NOT NULL);
+CREATE TABLE venue (id INTEGER PRIMARY KEY, name TEXT NOT NULL UNIQUE, city TEXT NOT NULL, capacity INTEGER NOT NULL);
+CREATE TABLE event (id INTEGER PRIMARY KEY, performer_id INTEGER NOT NULL REFERENCES performer(id), venue_id INTEGER NOT NULL REFERENCES venue(id), event_date DATE NOT NULL, price INTEGER NOT NULL);
+CREATE TABLE reservation (id INTEGER PRIMARY KEY, event_id INTEGER NOT NULL REFERENCES event(id), customer_name TEXT NOT NULL, seats INTEGER NOT NULL, status TEXT NOT NULL);

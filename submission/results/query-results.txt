@@ -1,0 +1,167 @@
+SQLite version: 3.49.1
+초기 테이블 행 수: {'performer': 10, 'venue': 10, 'event': 10, 'reservation': 11}
+외래키: 존재하지 않는 이벤트 참조 거부 확인
+
+### 쿼리 01
+-- 01 기본 조회: 서울 공연장을 이름순으로 조회한다.
+SELECT name, city FROM venue WHERE city='서울' ORDER BY name;
+열: name, city
+('길홀', '서울')
+('별홀', '서울')
+('한강홀', '서울')
+
+### 쿼리 02
+-- 02 기본 조회: 가격이 높은 공연 3개를 조회한다. SQLite의 LIMIT 문법.
+SELECT id, price FROM event ORDER BY price DESC, id LIMIT 3;
+열: id, price
+(4, 40000)
+(2, 30000)
+(7, 30000)
+
+### 쿼리 03
+-- 03 기본 조회: 재즈 공연자를 조회한다.
+SELECT name FROM performer WHERE genre='재즈' ORDER BY name;
+열: name
+('구름',)
+('달빛',)
+
+### 쿼리 04
+-- 04 기본 조회: 확정 예약을 조회한다.
+SELECT id, customer_name FROM reservation WHERE status='확정' ORDER BY id;
+열: id, customer_name
+(1, '민수')
+(2, '지연')
+(3, '서준')
+(5, '보라')
+(6, '윤호')
+(7, '수진')
+(8, '태오')
+(9, '은지')
+(10, '현우')
+(11, '나래')
+
+### 쿼리 05
+-- 05 조인: 공연과 공연자 이름을 연결한다.
+SELECT event.id, performer.name FROM event INNER JOIN performer ON event.performer_id=performer.id ORDER BY event.id;
+열: id, name
+(1, '달빛')
+(2, '파도')
+(3, '숲')
+(4, '별')
+(5, '햇살')
+(6, '구름')
+(7, '바람')
+(8, '노을')
+(9, '새벽')
+(10, '달빛')
+
+### 쿼리 06
+-- 06 조인: 공연과 장소를 연결한다.
+SELECT event.id, venue.name FROM event INNER JOIN venue ON event.venue_id=venue.id ORDER BY event.id;
+열: id, name
+(1, '한강홀')
+(2, '바다홀')
+(3, '숲홀')
+(4, '별홀')
+(5, '빛홀')
+(6, '강홀')
+(7, '달홀')
+(8, '산홀')
+(9, '봄홀')
+(10, '한강홀')
+
+### 쿼리 07
+-- 07 조인: 공연이 없는 공연자도 포함한다.
+SELECT performer.name, event.id FROM performer LEFT JOIN event ON event.performer_id=performer.id ORDER BY performer.id, event.id;
+열: name, id
+('달빛', 1)
+('달빛', 10)
+('파도', 2)
+('숲', 3)
+('별', 4)
+('햇살', 5)
+('구름', 6)
+('바람', 7)
+('노을', 8)
+('새벽', 9)
+('강', None)
+
+### 쿼리 08
+-- 08 조인: 예약별 공연 날짜를 연결한다.
+SELECT reservation.id, reservation.customer_name, event.event_date FROM reservation INNER JOIN event ON reservation.event_id=event.id ORDER BY reservation.id;
+열: id, customer_name, event_date
+(1, '민수', '2026-12-01')
+(2, '지연', '2026-12-01')
+(3, '서준', '2026-12-02')
+(4, '하나', '2026-12-03')
+(5, '보라', '2026-12-04')
+(6, '윤호', '2026-12-05')
+(7, '수진', '2026-12-06')
+(8, '태오', '2026-12-07')
+(9, '은지', '2026-12-08')
+(10, '현우', '2026-12-09')
+(11, '나래', '2026-12-10')
+
+### 쿼리 09
+-- 09 집계: 공연자별 공연 수를 센다.
+SELECT performer.name, COUNT(event.id) AS event_count FROM performer LEFT JOIN event ON performer.id=event.performer_id GROUP BY performer.id, performer.name ORDER BY performer.id;
+열: name, event_count
+('달빛', 2)
+('파도', 1)
+('숲', 1)
+('별', 1)
+('햇살', 1)
+('구름', 1)
+('바람', 1)
+('노을', 1)
+('새벽', 1)
+('강', 0)
+
+### 쿼리 10
+-- 10 집계: 공연별 확정 예약 좌석을 합한다.
+SELECT event_id, SUM(seats) AS seats_total FROM reservation WHERE status='확정' GROUP BY event_id ORDER BY event_id;
+열: event_id, seats_total
+(1, 3)
+(2, 3)
+(4, 2)
+(5, 4)
+(6, 1)
+(7, 2)
+(8, 1)
+(9, 3)
+(10, 2)
+
+### 쿼리 11
+-- 11 집계: 장르별 공연 가격 평균을 계산한다.
+SELECT performer.genre, AVG(event.price) AS average_price FROM performer INNER JOIN event ON performer.id=event.performer_id GROUP BY performer.genre ORDER BY performer.genre;
+열: genre, average_price
+('록', 30000.0)
+('재즈', 20666.666666666668)
+('클래식', 40000.0)
+('팝', 25000.0)
+('포크', 15000.0)
+
+### 쿼리 12
+-- 12 서브쿼리: 평균 가격보다 비싼 공연을 조회한다.
+SELECT id, price FROM event WHERE price > (SELECT AVG(price) FROM event) ORDER BY id;
+열: id, price
+(2, 30000)
+(4, 40000)
+(5, 25000)
+(7, 30000)
+(9, 25000)
+
+### 쿼리 13
+-- 13 수정: 취소된 예약의 상태를 보관으로 바꾼다.
+UPDATE reservation SET status='보관' WHERE id=4;
+변경 행 수: 1; 변경 후 상태: 보관
+
+### 쿼리 14
+-- 14 삭제: 보관한 예약 1건을 삭제한다.
+DELETE FROM reservation WHERE id=4 AND status='보관';
+삭제 행 수: 1; 삭제 후 해당 행 수: 0
+
+### 쿼리 15
+-- 15 인덱스: 예약의 공연별 조회와 조인에 사용하는 열에 인덱스를 만든다.
+CREATE INDEX idx_reservation_event ON reservation(event_id);
+생성된 인덱스: idx_reservation_event
