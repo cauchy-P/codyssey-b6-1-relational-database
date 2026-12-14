@@ -10,7 +10,7 @@
 
 SQLite는 연결마다 `PRAGMA foreign_keys = ON`을 설정해야 외래 키 검사를 시행한다. 실제 검증에서는 존재하지 않는 공연을 참조하는 예약이 거부됐다. 이름은 TEXT, 금액과 좌석 수는 INTEGER, 날짜는 DATE로 선언했다. SQLite의 DATE 선언만으로 입력 형식이 강제되지는 않으므로 샘플은 `YYYY-MM-DD`를 사용한다.
 
-**JOIN과 집계.** `queries.sql`의 05번은 공연과 공연자가 모두 있는 행을 INNER JOIN한다. 07번의 LEFT JOIN은 공연이 없는 공연자도 남기므로, 샘플의 강은 공연 ID가 NULL로 나온다. 09번은 공연자별로 묶어 공연 수를 COUNT하고, 10번은 확정 좌석 수를 SUM하며, 11번은 장르별 가격을 AVG한다. 실제 행은 `../submission/results/query-results.txt`에서 확인할 수 있다.
+**JOIN과 집계.** `queries.sql`의 05번은 공연과 공연자가 모두 있는 행을 INNER JOIN한다. 07번의 LEFT JOIN은 공연이 없는 공연자도 남기므로, 샘플의 강은 공연 ID가 NULL로 나온다. 09번은 공연자별로 묶어 공연 수를 COUNT하고, 10번은 확정 좌석 수를 SUM하며, 11번은 장르별 가격을 AVG한다. 실제 행은 `../results/query-results.txt`에서 확인할 수 있다.
 
 ## C. 왜 이렇게 만들었을까
 
@@ -37,4 +37,4 @@ SQLite는 연결마다 `PRAGMA foreign_keys = ON`을 설정해야 외래 키 검
 
 ## 검증 상태
 
-SQL 15개 실행과 결과, 외래 키 차단은 `../submission/results/query-results.txt`와 `verification.md`에 기록했다. 학습자가 개념과 선택 이유를 스스로 설명할 수 있는지는 아직 확인되지 않았다.
+SQL 15개 실행과 결과, 외래 키 차단은 `../results/query-results.txt`와 `verification.md`에 기록했다. 학습자가 개념과 선택 이유를 스스로 설명할 수 있는지는 아직 확인되지 않았다.

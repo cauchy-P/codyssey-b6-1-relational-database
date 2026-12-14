@@ -56,5 +56,5 @@ assert connection.execute('PRAGMA foreign_key_check').fetchall() == []
 result = '\n'.join(output)
 if '--self-test-failure' in sys.argv:
     raise AssertionError('완료 점검 실패 감지 확인')
-(ROOT / 'results' / 'query-results.txt').write_text(result)
+(ROOT.parent / 'docs' / 'results' / 'query-results.txt').write_text(result)
 print('자동 검증 통과: 스키마, 행 수, 외래키, 쿼리 15개 및 결과')

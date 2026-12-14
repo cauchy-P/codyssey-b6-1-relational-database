@@ -1,6 +1,6 @@
 # 동료 평가 학습 자료: 공연 예약 DB
 
-원본 평가 기준의 `항목-순번`을 사용한다. A는 실제 자동 검증 결과이며 B–D의 체크박스는 학습자 설명 확인 전 미확인이다. 자료: `../submission/schema.sql`, `data.sql`, `queries.sql`, `results/query-results.txt`.
+원본 평가 기준의 `항목-순번`을 사용한다. A는 실제 자동 검증 결과이며 B–D의 체크박스는 학습자 설명 확인 전 미확인이다. 자료: `../../submission/schema.sql`, `../../submission/data.sql`, `../../submission/queries.sql`, `../results/query-results.txt`.
 
 ## A — 구현·결과 검증
 
